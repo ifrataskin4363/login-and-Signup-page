@@ -76,8 +76,8 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center py-4 sm:py-8 px-2 sm:px-6 lg:px-8">
-      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center">
+    <div className="flex-1 flex items-center justify-center py-2 sm:py-4 px-2 sm:px-6 lg:px-8">
+      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 xl:gap-12 items-center">
         {/* Left Column: Enterprise Value Proposition (Desktop & Tablet) */}
         <div className="lg:col-span-6 xl:col-span-7">
           <WelcomePanel />
@@ -90,31 +90,31 @@ export const Login: React.FC = () => {
             <DemoBanner onFillDemo={handleFillDemo} />
 
             {/* Card Header */}
-            <div className="text-center sm:text-left mb-6">
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <div className="text-center sm:text-left mb-3 sm:mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Welcome Back
               </h2>
-              <p className="mt-1.5 text-xs sm:text-sm text-slate-500 leading-relaxed">
+              <p className="mt-1 text-xs text-slate-500 leading-relaxed">
                 Sign in to manage your identity, sessions, and cloud access.
               </p>
             </div>
 
             {/* Error / Success Banners */}
             {errors.general && (
-              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-600 font-medium animate-in fade-in">
+              <div className="mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-600 font-medium animate-in fade-in">
                 {errors.general}
               </div>
             )}
 
             {successMessage && (
-              <div className="mb-4 p-3 rounded-xl bg-blue-50 border border-brand-200 text-xs text-brand-700 font-medium flex items-center gap-2 animate-in fade-in">
+              <div className="mb-3 p-2.5 rounded-xl bg-blue-50 border border-brand-200 text-xs text-brand-700 font-medium flex items-center gap-2 animate-in fade-in">
                 <CheckCircle2 className="w-4 h-4 text-brand-600 shrink-0" />
                 <span>{successMessage}</span>
               </div>
             )}
 
             {/* Login Form */}
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <form onSubmit={handleSubmit} className="space-y-3" noValidate>
               <FormInput
                 label="Work Email"
                 id="login-email"
@@ -154,15 +154,15 @@ export const Login: React.FC = () => {
               />
 
               {/* Remember Me */}
-              <div className="flex items-center justify-between pt-1">
-                <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-600 select-none group">
+              <div className="flex items-center justify-between pt-0.5">
+                <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-600 select-none group">
                   <input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 focus:ring-offset-0 transition-colors accent-brand-600 shrink-0"
+                    className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 focus:ring-offset-0 transition-colors accent-brand-600 shrink-0"
                   />
-                  <span className="group-hover:text-slate-900">Keep me signed in for 7 days</span>
+                  <span className="group-hover:text-slate-900 text-[11px] sm:text-xs">Keep me signed in for 7 days</span>
                 </label>
               </div>
 
@@ -172,14 +172,14 @@ export const Login: React.FC = () => {
                 variant="primary"
                 isLoading={isLoading}
                 rightIcon={<ArrowRight className="w-4 h-4" />}
-                className="w-full mt-2"
+                className="w-full mt-1.5"
               >
                 Sign In
               </Button>
             </form>
 
             {/* Card Footer: Switch to Signup */}
-            <div className="mt-8 pt-6 border-t border-slate-100 text-center">
+            <div className="mt-3.5 pt-3 border-t border-slate-100 text-center">
               <p className="text-xs text-slate-500">
                 Don't have an enterprise account?{' '}
                 <Link

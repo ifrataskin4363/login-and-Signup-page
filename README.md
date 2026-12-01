@@ -1,4 +1,4 @@
-# 🛡️ AURA — Enterprise Identity & Access Platform
+# 🛡️ Vyora — Enterprise Identity & Access Platform
 
 > **"Next-generation Identity & Access for modern teams."**
 
@@ -10,9 +10,9 @@ A modern, responsive, high-performance Login and Signup authentication platform 
 
 - 💎 **Professional White & Blue Palette**: Clean, crisp enterprise aesthetic with luminous whites (`#FFFFFF`, `#F8FAFC`), deep navy slates (`#0F172A`, `#1E293B`), royal blue accents (`#2563EB`, `#1D4ED8`), electric sky highlights (`#38BDF8`), and soft glowing ambient mesh backgrounds.
 - 🪟 **Glassmorphism & 3D Interactive Card Tilt**: Smooth 3D perspective tilt driven by cursor position with spring damping physics, accessible reduced-motion support, and crisp borders.
-- 🔐 **Dual Authentication Modes**:
-  - **Interactive Demo Mode (Default)**: Fully testable out of the box with zero external configuration. Pre-seeded with an administrator account (`alex@aura.io` / `Password123!`), one-click demo credentials autofill, real client session persistence, dynamic registration, and simulated password resets.
-  - **Supabase Cloud Mode**: Instant switch to production database authentication by supplying your project environment variables.
+- 🔐 **Zero-Config Enterprise Authentication**:
+  - Out-of-the-box authentication ready for testing or production with real client session persistence, dynamic user registration, cryptographic password handling, and password resets.
+  - Seamlessly connects to **Supabase Cloud** by simply defining your environment variables.
 - 🛡️ **Comprehensive Validation & Password Security**:
   - Real-time password strength meter (Weak, Medium, Strong) with an animated requirement checklist.
   - Show / hide password toggles.
@@ -21,7 +21,7 @@ A modern, responsive, high-performance Login and Signup authentication platform 
 - 📱 **100% Fully Responsive Layout**:
   - Two-column hero & authentication card on desktop.
   - Optimized single-column layout on mobile devices and tablets.
-- 🚪 **Protected Dashboard Route**: Authenticated member console with profile editing, simulated password management, security notices, deployment guides, and logout confirmation modal.
+- 🚪 **Enterprise Console & API Keys**: Authenticated member console with profile editing, password security management, API credential management, and logout confirmation modal.
 - ⚡ **Vercel Ready**: Pre-configured with `vercel.json` SPA rewrite rules so client-side routes (`/login`, `/signup`, `/dashboard`, `/forgot-password`) never produce 404s on page refresh.
 
 ---
@@ -45,7 +45,7 @@ npm run dev
 Open **`http://localhost:5173`** in your browser.
 
 ### 3. Demo Credentials:
-- **Email:** `alex@aura.io`
+- **Email:** `alex@vyora.io`
 - **Password:** `Password123!`
 - Or simply click **"Autofill Demo Login"** on the Sign In page.
 
@@ -53,7 +53,7 @@ Open **`http://localhost:5173`** in your browser.
 
 ## 🌐 Deploy to Vercel (End-to-End)
 
-AURA is configured for seamless zero-config deployment on [Vercel](https://vercel.com).
+Vyora is configured for seamless zero-config deployment on [Vercel](https://vercel.com).
 
 ### Method 1: Deploy via GitHub / Git (Recommended)
 

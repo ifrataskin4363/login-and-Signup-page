@@ -23,7 +23,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose, onAccep
               <h3 className="text-base font-bold text-slate-900">
                 Terms of Service & Privacy
               </h3>
-              <p className="text-[11px] text-slate-500">AURA Identity Platform</p>
+              <p className="text-[11px] text-slate-500">Vyora Identity Platform</p>
             </div>
           </div>
           <button
@@ -39,7 +39,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose, onAccep
           <section className="space-y-1.5">
             <h4 className="font-semibold text-slate-900 text-sm">1. Terms of Access</h4>
             <p>
-              By accessing and utilizing the AURA Identity Platform, you agree to comply with our security protocols, access policies, and operational integrity standards.
+              By accessing and utilizing the Vyora Identity Platform, you agree to comply with our security protocols, access policies, and operational integrity standards.
             </p>
           </section>
 

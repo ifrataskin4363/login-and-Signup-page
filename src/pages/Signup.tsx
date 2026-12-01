@@ -107,21 +107,21 @@ export const Signup: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center py-4 sm:py-8 px-2 sm:px-6">
+    <div className="flex-1 flex items-center justify-center py-2 sm:py-4 px-2 sm:px-6">
       <div className="w-full max-w-xl mx-auto flex flex-col items-center">
         {/* Floating Brand Badge */}
-        <div className="flex items-center gap-2 mb-4 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider shadow-2xs">
+        <div className="flex items-center gap-1.5 mb-2.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur border border-brand-200 text-brand-700 text-[11px] font-semibold uppercase tracking-wider shadow-2xs">
           <ShieldCheck className="w-3.5 h-3.5 text-brand-600" />
-          <span>JOIN AURA PLATFORM</span>
+          <span>JOIN VYORA PLATFORM</span>
         </div>
 
         <AuthCard>
           {/* Header */}
-          <div className="text-center mb-6">
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          <div className="text-center mb-3 sm:mb-4">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
               Create Your Account
             </h1>
-            <p className="mt-1.5 text-xs sm:text-sm text-slate-500 leading-relaxed">
+            <p className="mt-1 text-xs text-slate-500 leading-relaxed">
               Start with secure single sign-on, identity controls, and high-performance sessions.
             </p>
           </div>
@@ -151,7 +151,7 @@ export const Signup: React.FC = () => {
           )}
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <form onSubmit={handleSubmit} className="space-y-3" noValidate>
             <FormInput
               label="Full Name"
               id="signup-name"
@@ -252,14 +252,14 @@ export const Signup: React.FC = () => {
               variant="primary"
               isLoading={isLoading}
               rightIcon={<ArrowRight className="w-4 h-4" />}
-              className="w-full mt-3"
+              className="w-full mt-2"
             >
               Create Account
             </Button>
           </form>
 
           {/* Switch to Login */}
-          <div className="mt-8 pt-6 border-t border-slate-100 text-center">
+          <div className="mt-4 pt-3 border-t border-slate-100 text-center">
             <p className="text-xs text-slate-500">
               Already have an enterprise account?{' '}
               <Link

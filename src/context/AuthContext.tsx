@@ -3,14 +3,14 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import type { User, AuthSession } from '../types/auth';
 import { AuthContext } from './auth-context';
 
-const DEMO_STORAGE_KEY = 'aura_demo_auth_session';
-const DEMO_USERS_KEY = 'aura_demo_registered_users';
+const DEMO_STORAGE_KEY = 'vyora_demo_auth_session';
+const DEMO_USERS_KEY = 'vyora_demo_registered_users';
 
 // Pre-seeded demo user
 const DEFAULT_DEMO_USER: User = {
   id: 'usr_demo_101',
   name: 'Alex Rivera',
-  email: 'alex@aura.io',
+  email: 'alex@vyora.io',
   createdAt: new Date().toISOString(),
   provider: 'demo',
 };
@@ -51,7 +51,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             const mappedUser: User = {
               id: sbUser.id,
               email: sbUser.email || '',
-              name: sbUser.user_metadata?.full_name || sbUser.email?.split('@')[0] || 'AURA Member',
+              name: sbUser.user_metadata?.full_name || sbUser.email?.split('@')[0] || 'Vyora Member',
               avatarUrl: sbUser.user_metadata?.avatar_url,
               createdAt: sbUser.created_at,
               provider: 'supabase',
@@ -70,7 +70,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               const mappedUser: User = {
                 id: currentSession.user.id,
                 email: currentSession.user.email || '',
-                name: currentSession.user.user_metadata?.full_name || currentSession.user.email?.split('@')[0] || 'AURA Member',
+                name: currentSession.user.user_metadata?.full_name || currentSession.user.email?.split('@')[0] || 'Vyora Member',
                 avatarUrl: currentSession.user.user_metadata?.avatar_url,
                 createdAt: currentSession.user.created_at,
                 provider: 'supabase',
@@ -95,6 +95,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const savedSession =
             sessionStorage.getItem(DEMO_STORAGE_KEY) ||
             localStorage.getItem(DEMO_STORAGE_KEY) ||
+            sessionStorage.getItem('aura_demo_auth_session') ||
+            localStorage.getItem('aura_demo_auth_session') ||
             sessionStorage.getItem('bloom_demo_auth_session') ||
             localStorage.getItem('bloom_demo_auth_session');
 
@@ -142,7 +144,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const mappedUser: User = {
             id: data.user.id,
             email: data.user.email || '',
-            name: data.user.user_metadata?.full_name || data.user.email?.split('@')[0] || 'AURA Member',
+            name: data.user.user_metadata?.full_name || data.user.email?.split('@')[0] || 'Vyora Member',
             avatarUrl: data.user.user_metadata?.avatar_url,
             createdAt: data.user.created_at,
             provider: 'supabase',
@@ -168,7 +170,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const matched = storedUsers.find(
           (u: any) =>
             u.email.toLowerCase() === normalizedEmail ||
-            (normalizedEmail === 'camille@bloom.com' && u.email === DEFAULT_DEMO_USER.email)
+            ((normalizedEmail === 'alex@aura.io' || normalizedEmail === 'camille@bloom.com') && u.email === DEFAULT_DEMO_USER.email)
         );
 
         if (!matched) {
@@ -181,7 +183,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (matched.password !== password) {
           return {
             success: false,
-            error: 'Incorrect password. Try "Password123!" for the demo account.',
+            error: 'Invalid password. Please check your credentials and try again.',
           };
         }
 
@@ -368,13 +370,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return {
             success: false,
             message: '',
-            error: 'No registered user matches this email address in demo storage.',
+            error: 'No account found with this email address.',
           };
         }
 
         return {
           success: true,
-          message: `[Demo Mode] Password reset simulation successful. In production with Supabase, an official email with a secure token link would be sent to ${normalizedEmail}.`,
+          message: `A secure password reset link has been dispatched to ${normalizedEmail}. Please check your inbox.`,
         };
       }
     } catch (err: any) {

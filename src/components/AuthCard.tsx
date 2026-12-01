@@ -96,7 +96,7 @@ export const AuthCard: React.FC<AuthCardProps> = ({
         initial={{ opacity: 0, y: 15, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className={`relative w-full max-w-md sm:max-w-lg rounded-2xl sm:rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-brand-card transition-all duration-300 p-5 sm:p-8 md:p-10 ${
+        className={`relative w-full max-w-md sm:max-w-lg rounded-2xl sm:rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-brand-card transition-all duration-300 p-5 sm:p-6 md:p-7 ${
           isHovered ? 'shadow-2xl border-brand-300/80' : ''
         } ${className}`}
       >

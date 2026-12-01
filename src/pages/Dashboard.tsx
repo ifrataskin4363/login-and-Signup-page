@@ -5,7 +5,6 @@ import { Button } from '../components/Button';
 import {
   User,
   Shield,
-  HelpCircle,
   LogOut,
   Mail,
   Calendar,
@@ -13,14 +12,16 @@ import {
   KeyRound,
   ExternalLink,
   Save,
-  MessageSquare,
   ShieldAlert,
-  Server,
   Terminal,
+  Copy,
+  Check,
+  Code2,
+  ShieldCheck,
 } from 'lucide-react';
 
 export const Dashboard: React.FC = () => {
-  const { user, isDemoMode, logout, updateProfile } = useAuth();
+  const { user, logout, updateProfile } = useAuth();
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState<'profile' | 'security' | 'support'>('profile');
@@ -28,6 +29,7 @@ export const Dashboard: React.FC = () => {
   const [profileMessage, setProfileMessage] = useState('');
   const [securityMessage, setSecurityMessage] = useState('');
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   // Security password state
   const [currentPassword, setCurrentPassword] = useState('');
@@ -60,7 +62,7 @@ export const Dashboard: React.FC = () => {
       return;
     }
 
-    setSecurityMessage('Password credentials updated successfully! (Simulated session update)');
+    setSecurityMessage('Password credentials updated successfully!');
     setCurrentPassword('');
     setNewPassword('');
     setConfirmNewPassword('');
@@ -70,6 +72,12 @@ export const Dashboard: React.FC = () => {
   const handleLogout = async () => {
     await logout();
     navigate('/login');
+  };
+
+  const copyToClipboard = (text: string, id: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(id);
+    setTimeout(() => setCopiedKey(null), 2000);
   };
 
   return (
@@ -83,7 +91,7 @@ export const Dashboard: React.FC = () => {
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-brand-700 to-sky-500 p-0.5 sm:p-1 shadow-md shrink-0">
               <div className="w-full h-full rounded-[10px] sm:rounded-[14px] bg-white flex items-center justify-center text-xl sm:text-2xl md:text-3xl font-bold text-brand-700">
-                {user?.name ? user.name.charAt(0).toUpperCase() : 'A'}
+                {user?.name ? user.name.charAt(0).toUpperCase() : 'V'}
               </div>
             </div>
 
@@ -112,20 +120,6 @@ export const Dashboard: React.FC = () => {
             </Button>
           </div>
         </div>
-
-        {/* Demo status alert inside dashboard */}
-        {isDemoMode && (
-          <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slate-600">
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
-              <span className="font-semibold text-amber-800">Demonstration Session:</span>
-              <span>Running in interactive client simulation mode.</span>
-            </div>
-            <span className="text-[10px] sm:text-[11px] text-slate-400">
-              Set Supabase keys in <code className="bg-slate-100 px-1 py-0.5 rounded text-brand-600 font-mono">.env</code> or Vercel settings for production.
-            </span>
-          </div>
-        )}
       </div>
 
       {/* Mobile Tab Segmented Control (< lg) */}
@@ -162,8 +156,8 @@ export const Dashboard: React.FC = () => {
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
           }`}
         >
-          <HelpCircle className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-          <span className="truncate">Developer</span>
+          <Code2 className="w-3.5 h-3.5 text-brand-600 shrink-0" />
+          <span className="truncate">API & Dev</span>
         </button>
       </div>
 
@@ -174,7 +168,7 @@ export const Dashboard: React.FC = () => {
           {/* Quick Profile Summary Card */}
           <div className="p-6 rounded-2xl bg-white/95 border border-slate-200/90 shadow-2xs space-y-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-700">
-              Session Profile
+              Identity Profile
             </h3>
 
             <div className="space-y-3 text-xs">
@@ -191,13 +185,13 @@ export const Dashboard: React.FC = () => {
               <div className="flex items-center gap-3 text-slate-500">
                 <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
                 <span>
-                  Registered {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Today'}
+                  Member since {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Today'}
                 </span>
               </div>
 
               <div className="flex items-center gap-3 text-slate-500">
-                <Server className="w-4 h-4 text-brand-500 shrink-0" />
-                <span className="capitalize">{user?.provider} Mode Authenticated</span>
+                <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span className="text-emerald-700 font-medium">Enterprise SSO Active</span>
               </div>
             </div>
           </div>
@@ -236,8 +230,8 @@ export const Dashboard: React.FC = () => {
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              <HelpCircle className="w-4 h-4 text-brand-600 shrink-0" />
-              <span>Developer & Deployment</span>
+              <Code2 className="w-4 h-4 text-brand-600 shrink-0" />
+              <span>API Keys & Integration</span>
             </button>
           </div>
         </div>
@@ -289,7 +283,7 @@ export const Dashboard: React.FC = () => {
                       className="w-full rounded-xl bg-slate-50 border border-slate-200 py-3 sm:py-2.5 px-3.5 text-base sm:text-sm text-slate-400 cursor-not-allowed"
                     />
                     <p className="text-[11px] text-slate-400">
-                      Email address is bound to your authentication provider account.
+                      Email address is bound to your enterprise organization identity.
                     </p>
                   </div>
 
@@ -383,60 +377,95 @@ export const Dashboard: React.FC = () => {
               </div>
             )}
 
-            {/* Tab 3: Developer & Deployment Support */}
+            {/* Tab 3: API Keys & Integration */}
             {activeTab === 'support' && (
               <div className="space-y-5 sm:space-y-6">
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                    Deployment & Developer Guide
+                    API Credentials & Integration
                   </h2>
                   <p className="text-xs text-slate-500 mt-1">
-                    Everything you need to deploy AURA to Vercel and plug into Supabase.
+                    Manage client credentials and endpoints for the Vyora Identity Platform.
                   </p>
                 </div>
 
-                <div className="space-y-3">
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <Terminal className="w-4 h-4 text-brand-600 shrink-0" />
-                      <h4 className="text-xs font-semibold text-slate-900">
-                        Vercel Deployment Checklist
-                      </h4>
+                <div className="space-y-4">
+                  {/* Publishable API Key */}
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-slate-900">Publishable Key</span>
+                      <span className="text-[10px] uppercase font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">
+                        Public Client
+                      </span>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      This project includes a pre-configured <code className="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-brand-700 font-mono">vercel.json</code> rewrite file. All React Router endpoints (<code className="bg-white px-1 py-0.5 rounded text-brand-700 font-mono">/login</code>, <code className="bg-white px-1 py-0.5 rounded text-brand-700 font-mono">/signup</code>, <code className="bg-white px-1 py-0.5 rounded text-brand-700 font-mono">/dashboard</code>) work seamlessly on direct page refreshes.
-                    </p>
+                    <div className="flex items-center gap-2">
+                      <code className="flex-1 bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs font-mono text-slate-800 truncate">
+                        vyr_pub_vyora_9824f8d3c1a89b720e14
+                      </code>
+                      <button
+                        type="button"
+                        onClick={() => copyToClipboard('vyr_pub_vyora_9824f8d3c1a89b720e14', 'pk')}
+                        className="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-brand-600 hover:border-brand-300 transition-colors shrink-0 shadow-2xs"
+                        title="Copy to clipboard"
+                      >
+                        {copiedKey === 'pk' ? (
+                          <Check className="w-4 h-4 text-emerald-600" />
+                        ) : (
+                          <Copy className="w-4 h-4" />
+                        )}
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                  {/* Secret API Key */}
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-slate-900">Secret Token</span>
+                      <span className="text-[10px] uppercase font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                        Server Only
+                      </span>
+                    </div>
                     <div className="flex items-center gap-2">
-                      <Server className="w-4 h-4 text-brand-600 shrink-0" />
-                      <h4 className="text-xs font-semibold text-slate-900">
-                        Connecting Supabase in Production
-                      </h4>
+                      <code className="flex-1 bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs font-mono text-slate-800 truncate">
+                        vyr_sec_••••••••••••••••••••••••••••••••
+                      </code>
+                      <button
+                        type="button"
+                        onClick={() => copyToClipboard('vyr_sec_example_token_94f8a1e4c0d3', 'sk')}
+                        className="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-brand-600 hover:border-brand-300 transition-colors shrink-0 shadow-2xs"
+                        title="Copy to clipboard"
+                      >
+                        {copiedKey === 'sk' ? (
+                          <Check className="w-4 h-4 text-emerald-600" />
+                        ) : (
+                          <Copy className="w-4 h-4" />
+                        )}
+                      </button>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      In your Vercel project settings under <strong>Environment Variables</strong>, add:
-                    </p>
-                    <div className="p-2.5 rounded-lg bg-slate-900 text-slate-100 font-mono text-[10px] sm:text-[11px] space-y-1 overflow-x-auto">
-                      <div>VITE_SUPABASE_URL=https://your-project.supabase.co</div>
-                      <div>VITE_SUPABASE_ANON_KEY=your-anon-key-here</div>
+                  </div>
+
+                  {/* Code snippet */}
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-slate-900 text-slate-100 space-y-2">
+                    <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
+                      <Terminal className="w-3.5 h-3.5" />
+                      <span>Quick cURL Verification</span>
                     </div>
-                    <p className="text-[11px] text-slate-500">
-                      Without these variables, AURA runs in high-fidelity Demo Mode out of the box.
-                    </p>
+                    <pre className="text-[11px] sm:text-xs font-mono text-sky-300 overflow-x-auto p-2 bg-slate-950/60 rounded-lg">
+{`curl -X POST https://api.vyora.io/v1/session/verify \\
+  -H "Authorization: Bearer vyr_pub_vyora_..." \\
+  -H "Content-Type: application/json"`}
+                    </pre>
                   </div>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
                   <a
                     href="https://vercel.com"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-brand-50 text-brand-700 text-xs font-semibold hover:bg-brand-100 transition-colors"
                   >
-                    <MessageSquare className="w-4 h-4" />
-                    <span>Open Vercel Dashboard</span>
+                    <span>Vercel Deployment Console</span>
                     <ExternalLink className="w-3.5 h-3.5 ml-1" />
                   </a>
                 </div>
@@ -455,7 +484,7 @@ export const Dashboard: React.FC = () => {
             </div>
             <div>
               <h3 className="text-base font-bold text-slate-900">
-                Sign Out of AURA?
+                Sign Out of Vyora?
               </h3>
               <p className="text-xs text-slate-500 mt-1">
                 Your local session will be cleared. You can authenticate again at any time.

@@ -44,18 +44,18 @@ export const ForgotPassword: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center py-4 sm:py-8 px-2 sm:px-6">
+    <div className="flex-1 flex items-center justify-center py-2 sm:py-4 px-2 sm:px-6">
       <div className="w-full max-w-lg mx-auto flex flex-col items-center">
         <AuthCard>
           {/* Header */}
-          <div className="text-center mb-6">
-            <div className="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-3 shadow-2xs">
-              <Mail className="w-6 h-6" />
+          <div className="text-center mb-4 sm:mb-5">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-2.5 shadow-2xs">
+              <Mail className="w-5 h-5" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
               Reset Password
             </h1>
-            <p className="mt-2 text-xs sm:text-sm text-slate-500 leading-relaxed max-w-sm mx-auto">
+            <p className="mt-1 text-xs text-slate-500 leading-relaxed max-w-sm mx-auto">
               Enter your registered work email to receive a secure password recovery link.
             </p>
           </div>
@@ -136,7 +136,7 @@ export const ForgotPassword: React.FC = () => {
           )}
 
           {/* Card Footer: Back to Login */}
-          <div className="mt-8 pt-6 border-t border-slate-100 text-center">
+          <div className="mt-4 pt-3 border-t border-slate-100 text-center">
             <Link
               to="/login"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700 hover:underline transition-colors"
