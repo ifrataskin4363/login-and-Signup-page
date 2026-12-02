@@ -21,6 +21,10 @@
     border-color: rgba(226, 232, 240, 0.8);
   }
   
+  html {
+    scroll-behavior: smooth;
+  }
+
   html,
   body,
   #root {

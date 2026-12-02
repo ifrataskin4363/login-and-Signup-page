@@ -22,7 +22,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       {/* Minimal Floating Brand Header */}
       <header className="relative z-20 w-full px-4 sm:px-8 lg:px-12 pt-4 sm:pt-5 pb-1">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
-          <Link to={ROUTES.LOGIN} className="focus:outline-none shrink-0" aria-label="VYORA AI Home">
+          <Link to={ROUTES.HOME} className="focus:outline-none shrink-0" aria-label="VYORA AI Home">
             <VyoraLogo size="md" />
           </Link>
 

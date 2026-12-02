@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { PublicLayout } from './components/layout/PublicLayout';
 import { DashboardLayout } from './components/layout/DashboardLayout';
+import { Landing } from './pages/Landing';
 import { Login } from './pages/Login';
 import { Signup } from './pages/Signup';
 import { ForgotPassword } from './pages/ForgotPassword';
@@ -30,15 +31,10 @@ const AnimatedRoutes: React.FC = () => {
         className="flex-1 flex flex-col"
       >
         <Routes location={location}>
-          {/* Public Authentication Routes (Milestone 01 — Preserved) */}
-          <Route
-            path={ROUTES.HOME}
-            element={
-              <PublicLayout>
-                <Login />
-              </PublicLayout>
-            }
-          />
+          {/* Landing Page (/) */}
+          <Route path={ROUTES.HOME} element={<Landing />} />
+
+          {/* Public Authentication Routes (Preserved) */}
           <Route
             path={ROUTES.LOGIN}
             element={
