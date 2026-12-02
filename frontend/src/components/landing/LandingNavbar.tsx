@@ -84,20 +84,20 @@ export const LandingNavbar: React.FC = () => {
 
       {/* Mobile Dropdown Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-xl px-4 py-4 space-y-2 shadow-lg">
+        <div className="md:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-xl px-4 py-4 space-y-2.5 shadow-lg">
           <div className="flex flex-col space-y-1">
             {NAV_LINKS.map((item) => (
               <button
                 key={item.targetId}
                 type="button"
                 onClick={() => handleScrollTo(item.targetId)}
-                className="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-[#2563EB] hover:bg-brand-50 transition-colors"
+                className="w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-[#2563EB] hover:bg-brand-50 transition-colors"
               >
                 {item.label}
               </button>
             ))}
           </div>
-          <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+          <div className="pt-3 border-t border-slate-100 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5">
             <Link
               to={ROUTES.LOGIN}
               onClick={() => setMobileMenuOpen(false)}

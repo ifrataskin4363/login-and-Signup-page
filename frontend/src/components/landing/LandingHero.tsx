@@ -15,14 +15,14 @@ export const LandingHero: React.FC = () => {
   };
 
   return (
-    <section id="hero" className="relative pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <section id="hero" className="relative pt-8 pb-12 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
         {/* Left Column: Hero Messaging & CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="lg:col-span-6 text-center lg:text-left space-y-5"
+          className="lg:col-span-6 min-w-0 text-center lg:text-left space-y-4 sm:space-y-5"
         >
           <div className="flex justify-center lg:justify-start">
             <Badge variant="brand" icon={<Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />}>
@@ -30,14 +30,14 @@ export const LandingHero: React.FC = () => {
             </Badge>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-[#111827] leading-[1.12] tracking-tight">
+          <h1 className="text-[1.85rem] min-[400px]:text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-[#111827] leading-[1.12] tracking-tight">
             Your AI. Your Ideas.
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-[#3B82F6]">
               Your Possibilities.
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+          <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-md sm:max-w-xl mx-auto lg:mx-0">
             Discover a smarter way to think, create, learn and explore with VYORA AI.
           </p>
 
@@ -65,7 +65,7 @@ export const LandingHero: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="lg:col-span-6 relative"
+          className="lg:col-span-6 min-w-0 relative"
         >
           {/* Subtle Ambient Glow */}
           <div
