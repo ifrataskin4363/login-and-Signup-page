@@ -1,145 +1,112 @@
-# 🛡️ Vyora — Enterprise Identity & Access Platform
+# 🛡️ VYORA AI — Productivity & Developer AI Assistant Platform
 
-> **"Next-generation Identity & Access for modern teams."**
+> **An intelligent full-stack AI workspace built with React, TypeScript, Tailwind CSS, FastAPI, PostgreSQL, and Google Gemini.**
 
-A modern, responsive, high-performance Login and Signup authentication platform built with **React 19, TypeScript, Vite, Tailwind CSS, Framer Motion, and Lucide Icons**. Features an enterprise white-and-blue design language, frosted glassmorphism, responsive 3D card tilt, client-side demo persistence, and full production readiness for **Vercel** and **Supabase**.
-
----
-
-## ✨ Features
-
-- 💎 **Professional White & Blue Palette**: Clean, crisp enterprise aesthetic with luminous whites (`#FFFFFF`, `#F8FAFC`), deep navy slates (`#0F172A`, `#1E293B`), royal blue accents (`#2563EB`, `#1D4ED8`), electric sky highlights (`#38BDF8`), and soft glowing ambient mesh backgrounds.
-- 🪟 **Glassmorphism & 3D Interactive Card Tilt**: Smooth 3D perspective tilt driven by cursor position with spring damping physics, accessible reduced-motion support, and crisp borders.
-- 🔐 **Zero-Config Enterprise Authentication**:
-  - Out-of-the-box authentication ready for testing or production with real client session persistence, dynamic user registration, cryptographic password handling, and password resets.
-  - Seamlessly connects to **Supabase Cloud** by simply defining your environment variables.
-- 🛡️ **Comprehensive Validation & Password Security**:
-  - Real-time password strength meter (Weak, Medium, Strong) with an animated requirement checklist.
-  - Show / hide password toggles.
-  - Confirm password matching validation.
-  - Clean error banners and accessible form field hints.
-- 📱 **100% Fully Responsive Layout**:
-  - Two-column hero & authentication card on desktop.
-  - Optimized single-column layout on mobile devices and tablets.
-- 🚪 **Enterprise Console & API Keys**: Authenticated member console with profile editing, password security management, API credential management, and logout confirmation modal.
-- ⚡ **Vercel Ready**: Pre-configured with `vercel.json` SPA rewrite rules so client-side routes (`/login`, `/signup`, `/dashboard`, `/forgot-password`) never produce 404s on page refresh.
+VYORA AI combines a responsive white-and-royal-blue authentication experience with a modular full-stack architecture designed for developers, engineering students, and builders.
 
 ---
 
-## 🚀 Quick Start (Local Development)
+## 📌 Current Development Status
 
-### 1. Install dependencies:
-```bash
-npm install
-```
-
-### 2. Start the development server:
-```bash
-# In Windows PowerShell:
-npm.cmd run dev
-
-# Or in standard bash / macOS / Linux:
-npm run dev
-```
-
-Open **`http://localhost:5173`** in your browser.
-
-### 3. Demo Credentials:
-- **Email:** `alex@vyora.io`
-- **Password:** `Password123!`
-- Or simply click **"Autofill Demo Login"** on the Sign In page.
+| Milestone | Module | Status |
+| :--- | :--- | :--- |
+| **01** | Authentication Module (Login, Signup, Forgot Password, Validation, Protected Routes) | **Completed (Frontend UI + Client/Supabase Auth)** |
+| **02** | Full-Stack Project Architecture (`frontend/`, `backend/`, `docs/`, Design Tokens, API Client) | **Completed** |
+| **03** | VYORA AI Dashboard UI | Next |
+| **04–12** | FastAPI Backend, PostgreSQL, Server Auth, Gemini AI Chat, History, Profile, Settings, Testing & Deploy | Planned |
 
 ---
 
-## 🌐 Deploy to Vercel (End-to-End)
+## ✨ Implemented Features (Milestones 01 & 02)
 
-Vyora is configured for seamless zero-config deployment on [Vercel](https://vercel.com).
-
-### Method 1: Deploy via GitHub / Git (Recommended)
-
-1. Push your repository to **GitHub**, **GitLab**, or **Bitbucket**.
-2. Go to [vercel.com/new](https://vercel.com/new) and import your repository.
-3. Vercel automatically detects **Vite**:
-   - **Framework Preset**: `Vite`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-   - **Install Command**: `npm install`
-4. *(Optional)* If using Supabase, add the following under **Environment Variables**:
-   - `VITE_SUPABASE_URL` = `https://your-project.supabase.co`
-   - `VITE_SUPABASE_ANON_KEY` = `your-anon-key-here`
-5. Click **Deploy**. Your site is live with a global CDN!
-
-### Method 2: Deploy via Vercel CLI
-
-```bash
-# 1. Install Vercel CLI globally (if not already installed)
-npm install -g vercel
-
-# 2. Log in and deploy
-vercel
-
-# 3. For production release:
-vercel --prod
-```
-
-> **Note on Client Routing**: The included `vercel.json` ensures that deep links (e.g. `your-app.vercel.app/dashboard` or `your-app.vercel.app/signup`) route to `index.html` without 404 errors.
+- **White & Royal Blue Design System**: Frosted glassmorphism, responsive grids, custom Tailwind `brand-*` tokens, and centralized `designTokens.ts`.
+- **Authentication UI & Validation**:
+  - `Login` with email/password validation, 7-day remember-me option, and demo autofill (`alex@vyora.io` / `Password123!`).
+  - `Signup` with real-time 5-bar `PasswordStrength` checklist, confirm-password matching, and `TermsModal`.
+  - `ForgotPassword` recovery UI and `ProtectedRoute` guard.
+- **Full-Stack Monorepo Layout**: Clean separation between React `frontend/`, Python FastAPI `backend/`, and architecture `docs/`.
+- **Vercel Ready**: `frontend/vercel.json` configured with SPA fallback rewrites.
 
 ---
 
 ## 📂 Project Architecture
 
-```
-project-wise/
-├── public/
-├── src/
-│   ├── components/
-│   │   ├── AuthCard.tsx           # Glassmorphic card container with 3D tilt
-│   │   ├── BackgroundOrbs.tsx     # Ambient royal blue & sky luminous spheres
-│   │   ├── Button.tsx             # Elevated button with loading & icon states
-│   │   ├── DemoBanner.tsx         # Demo mode indicator & one-click autofill
-│   │   ├── Footer.tsx             # Enterprise footer with status & security indicators
-│   │   ├── FormInput.tsx          # Reusable input with icons & validation
-│   │   ├── Navbar.tsx             # Header with brand logo & system status modal
-│   │   ├── PasswordInput.tsx      # Password input with show/hide toggle
-│   │   ├── PasswordStrength.tsx   # Dynamic strength meter & requirement checklist
-│   │   ├── TermsModal.tsx         # Terms of Service & Privacy dialog
-│   │   └── WelcomePanel.tsx       # Enterprise value proposition hero panel
-│   ├── context/
-│   │   └── AuthContext.tsx        # Centralized auth state (Supabase + Demo)
-│   ├── hooks/
-│   │   └── useAuth.ts             # Auth consumer hook
-│   ├── lib/
-│   │   └── supabase.ts            # Supabase client initializer & config check
-│   ├── pages/
-│   │   ├── Dashboard.tsx          # Authenticated enterprise member console
-│   │   ├── ForgotPassword.tsx     # Password recovery workflow
-│   │   ├── Login.tsx              # Sign In page with demo autofill
-│   │   └── Signup.tsx             # Account registration page with live validation
-│   ├── routes/
-│   │   └── ProtectedRoute.tsx     # Route guard for authenticated paths
-│   ├── types/
-│   │   └── auth.ts                # TypeScript interfaces
-│   ├── App.tsx                    # Routing & animated transitions
-│   ├── index.css                  # Tailwind directives & glass utilities
-│   └── main.tsx                   # React root mount
-├── vercel.json                    # Vercel SPA rewrite configuration
-├── tailwind.config.js             # Brand white & blue palette tokens
-└── package.json                   # Dependencies and scripts
+```text
+c:\login and signup page\
+├── frontend/                   # React 19 + TypeScript + Vite + Tailwind CSS
+│   ├── public/
+│   ├── src/
+│   │   ├── components/         # UI components + layout/navigation/dashboard/common folders
+│   │   ├── constants/          # designTokens.ts, routes.ts, app.ts
+│   │   ├── context/            # AuthContext.tsx
+│   │   ├── features/           # Domain folders (authentication, ai-assistant, conversations, profile, settings)
+│   │   ├── hooks/              # useAuth.ts
+│   │   ├── lib/                # supabase.ts
+│   │   ├── pages/              # Login, Signup, ForgotPassword, Dashboard, NotFound
+│   │   ├── routes/             # ProtectedRoute.tsx
+│   │   ├── services/           # api.ts (typed FastAPI HTTP client)
+│   │   ├── types/              # auth.ts, common.ts
+│   │   └── utils/              # validators.ts, formatters.ts
+│   ├── .env.example
+│   ├── vercel.json
+│   └── package.json
+├── backend/                    # Python + FastAPI + SQLAlchemy + Gemini (Milestones 04–10)
+│   ├── app/
+│   │   ├── api/routes/
+│   │   ├── core/
+│   │   ├── database/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── middleware/
+│   │   └── utils/
+│   └── .env.example
+├── docs/                       # project-overview.md, architecture.md, development-roadmap.md, api-documentation.md
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## 📜 Available Scripts
+## 🚀 Quick Start (Local Frontend)
 
-| Command | Action |
+From the project root (`c:\login and signup page`) in **Windows PowerShell**:
+
+```powershell
+cd frontend
+npm.cmd install
+npm.cmd run dev
+```
+
+Open **[http://localhost:5173](http://localhost:5173)** in your browser.
+
+### Demo Login Credentials
+- **Email:** `alex@vyora.io`
+- **Password:** `Password123!`
+- *(Or click **Autofill** inside the Sign In card.)*
+
+---
+
+## 📜 Available Frontend Scripts (`frontend/`)
+
+| Command (PowerShell) | Action |
 | :--- | :--- |
-| `npm run dev` (or `npm.cmd run dev`) | Starts local Vite development server |
-| `npm run build` | Compiles TypeScript and builds production bundle to `dist/` |
-| `npm run preview` | Locally previews the production build |
-| `npm run lint` | Runs Oxlint linter for fast code checks |
+| `npm.cmd run dev` | Starts Vite development server (`http://localhost:5173`) |
+| `npm.cmd run build` | Runs TypeScript check (`tsc -b`) and builds `frontend/dist/` |
+| `npm.cmd run lint` | Runs Oxlint across frontend source files |
+| `npm.cmd run preview` | Previews the production build locally |
+
+---
+
+## 🌐 Deployment Notes (Vercel Frontend)
+
+When importing this repository on [Vercel](https://vercel.com):
+1. Set **Root Directory** to **`frontend`**.
+2. Framework Preset: **Vite** (`npm run build`, output directory `dist`).
+3. Add environment variables from `frontend/.env.example` as needed.
 
 ---
 
 ## 🛡️ License
 
-MIT License. Crafted for modern SaaS and cloud applications.
+MIT License. Built progressively following software engineering milestones.

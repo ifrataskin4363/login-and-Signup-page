@@ -7,20 +7,36 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Node / Vite Frontend
+node_modules/
+dist/
+dist-ssr/
 *.local
-.env
-.env.local
-.env.*.local
 .vercel
 
-# Editor directories and files
+# Environment & Secrets (NEVER commit .env files)
+.env
+.env.*
+!.env.example
+
+# Python / FastAPI Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Editor / OS
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
