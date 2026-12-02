@@ -104,7 +104,7 @@ export const RecentConversations: React.FC = () => {
           </button>
         </SurfaceCard>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {conversations.map((item) => (
             <button
               key={item.id}
@@ -117,7 +117,7 @@ export const RecentConversations: React.FC = () => {
                   },
                 })
               }
-              className="group text-left p-4 rounded-2xl glass-panel shadow-brand-subtle hover:shadow-brand-card hover:border-brand-300/80 transition-all flex flex-col justify-between gap-3"
+              className="group min-w-0 text-left p-4 rounded-2xl glass-panel shadow-brand-subtle hover:shadow-brand-card hover:border-brand-300/80 transition-all flex flex-col justify-between gap-3"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">

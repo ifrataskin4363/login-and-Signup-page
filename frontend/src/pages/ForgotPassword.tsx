@@ -111,7 +111,7 @@ export const ForgotPassword: React.FC = () => {
 
               <Button
                 type="submit"
-                variant="primary"
+                variant="ai"
                 isLoading={isLoading}
                 rightIcon={<Send className="w-4 h-4" />}
                 className="w-full mt-2"

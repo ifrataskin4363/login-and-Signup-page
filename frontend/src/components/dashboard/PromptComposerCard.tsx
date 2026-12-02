@@ -43,7 +43,7 @@ export const PromptComposerCard: React.FC<PromptComposerCardProps> = ({ userName
                 VYORA AI ASSISTANT
               </Badge>
 
-              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              <h1 className="text-xl sm:text-3xl font-bold text-slate-900 tracking-tight break-words">
                 Welcome back,{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-blue-600 to-sky-600">
                   {userName || 'Developer'}
@@ -74,11 +74,11 @@ export const PromptComposerCard: React.FC<PromptComposerCardProps> = ({ userName
                 onChange={(e) => setPromptInput(e.target.value)}
                 placeholder="Ask Vyora AI to explain code, draft notes, or brainstorm an architecture..."
                 aria-label="Prompt Vyora AI"
-                className="flex-1 bg-transparent px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                className="flex-1 min-w-0 bg-transparent px-3 py-2.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-500 hover:to-brand-600 text-white text-xs sm:text-sm font-semibold shadow-brand-button transition-all shrink-0 active:scale-[0.99]"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-500 hover:to-brand-600 text-white text-xs sm:text-sm font-semibold shadow-brand-button transition-all shrink-0 active:scale-[0.99]"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Start Chat</span>

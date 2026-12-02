@@ -26,7 +26,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
   };
 
   return (
-    <div className="relative min-h-screen flex bg-[#F8FAFC] text-slate-900 selection:bg-brand-500/20 selection:text-brand-900">
+    <div className="relative min-h-screen flex overflow-x-hidden bg-[#F8FAFC] text-slate-900 selection:bg-brand-500/20 selection:text-brand-900">
       <BackgroundOrbs />
 
       {/* Sidebar (Desktop Sticky + Mobile Drawer) */}

@@ -26,7 +26,7 @@ export const NotFound: React.FC = () => {
           {user ? (
             <Link
               to={ROUTES.DASHBOARD}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-brand-button transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#8B5CF6] hover:brightness-105 text-white text-xs font-semibold shadow-[0_10px_25px_-6px_rgba(79,70,229,0.45)] transition-all"
             >
               <LayoutDashboard className="w-4 h-4" />
               <span>Go to Dashboard</span>
@@ -34,7 +34,7 @@ export const NotFound: React.FC = () => {
           ) : (
             <Link
               to={ROUTES.LOGIN}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-brand-button transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#8B5CF6] hover:brightness-105 text-white text-xs font-semibold shadow-[0_10px_25px_-6px_rgba(79,70,229,0.45)] transition-all"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Sign In</span>

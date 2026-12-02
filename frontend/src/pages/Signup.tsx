@@ -122,16 +122,16 @@ export const Signup: React.FC = () => {
 
         {/* Right Column: Matching Glass Signup Card */}
         <div className="lg:col-span-5 min-w-0 flex flex-col items-center">
-          <AuthCard>
+          <AuthCard className="p-5 sm:p-6 md:p-7">
             {/* Card Brand & Header */}
-            <div className="text-center mb-4">
-              <div className="flex justify-center mb-2.5">
+            <div className="text-center mb-3.5">
+              <div className="flex justify-center mb-2">
                 <VyoraLogo size="md" />
               </div>
-              <h1 className="text-2xl sm:text-[1.7rem] font-extrabold text-[#111827] tracking-tight">
+              <h1 className="text-xl sm:text-[1.65rem] font-extrabold text-[#111827] tracking-tight">
                 Create Account
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500">
+              <p className="mt-0.5 text-xs sm:text-sm text-slate-500">
                 Join VYORA AI and unlock endless possibilities.
               </p>
             </div>

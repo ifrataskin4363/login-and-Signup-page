@@ -85,7 +85,7 @@ export const QuickActionCards: React.FC = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: index * 0.05 }}
-              className="group text-left p-4 rounded-2xl glass-panel shadow-brand-subtle hover:shadow-brand-card hover:border-brand-300/80 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-3"
+              className="group min-w-0 text-left p-4 rounded-2xl glass-panel shadow-brand-subtle hover:shadow-brand-card hover:border-brand-300/80 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-3"
             >
               <div className="flex items-start justify-between gap-2 w-full">
                 <div
