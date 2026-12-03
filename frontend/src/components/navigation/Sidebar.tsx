@@ -3,14 +3,18 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Sparkles,
+  PenTool,
+  Code2,
+  BookOpen,
   History,
+  Bookmark,
   User,
   Settings,
   Plus,
   LogOut,
   X,
 } from 'lucide-react';
-import { BrandLogo } from '../common/BrandLogo';
+import { VyoraLogo } from '../common/VyoraLogo';
 import { ROUTES } from '../../constants/routes';
 import { useAuth } from '../../hooks/useAuth';
 import { cn } from '../../utils/validators';
@@ -24,7 +28,11 @@ interface SidebarProps {
 const NAV_ITEMS = [
   { label: 'Dashboard', to: ROUTES.DASHBOARD, icon: LayoutDashboard },
   { label: 'AI Assistant', to: ROUTES.CHAT, icon: Sparkles },
+  { label: 'Writing Studio', to: ROUTES.WRITING_STUDIO, icon: PenTool },
+  { label: 'Coding Assistant', to: ROUTES.CODING_ASSISTANT, icon: Code2 },
+  { label: 'Learning Space', to: ROUTES.LEARNING_SPACE, icon: BookOpen },
   { label: 'Chat History', to: ROUTES.HISTORY, icon: History },
+  { label: 'Saved Responses', to: ROUTES.SAVED_RESPONSES, icon: Bookmark },
   { label: 'Profile', to: ROUTES.PROFILE, icon: User },
   { label: 'Settings', to: ROUTES.SETTINGS, icon: Settings },
 ] as const;
@@ -51,7 +59,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           onClick={onCloseMobile}
           className="focus:outline-none"
         >
-          <BrandLogo size="sm" subtitle="AI Workspace" />
+          <VyoraLogo size="sm" />
         </NavLink>
 
         <button
@@ -91,19 +99,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onClick={onCloseMobile}
               className={({ isActive }) =>
                 cn(
-                  'group flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-150',
+                  'group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-150',
                   isActive
-                    ? 'bg-brand-50 text-brand-700 border border-brand-200/80 shadow-2xs font-semibold'
+                    ? 'bg-gradient-to-r from-brand-50 via-blue-50/90 to-violet-50/70 text-brand-700 border border-brand-200/80 shadow-2xs font-semibold'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 border border-transparent'
                 )
               }
             >
               {({ isActive }) => (
                 <>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-1 top-1/2 -translate-y-1/2 w-1 h-5 rounded-full bg-gradient-to-b from-brand-600 to-violet-600"
+                    />
+                  )}
                   <Icon
                     className={cn(
                       'w-4 h-4 shrink-0 transition-colors',
-                      isActive ? 'text-brand-600' : 'text-slate-400 group-hover:text-slate-600'
+                      isActive ? 'text-brand-600' : 'text-slate-400 group-hover:text-brand-600'
                     )}
                   />
                   <span className="truncate">{item.label}</span>
@@ -128,11 +142,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           <div className="min-w-0 flex-1 text-left">
             <p className="text-xs font-semibold text-slate-900 truncate">
-              {user?.name || 'Vyora Member'}
+              {user?.name || 'Workspace User'}
             </p>
-            <p className="text-[11px] text-slate-500 truncate">
-              {user?.email || 'member@vyora.ai'}
-            </p>
+            {user?.email ? (
+              <p className="text-[11px] text-slate-500 truncate">{user.email}</p>
+            ) : null}
           </div>
         </NavLink>
 

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Menu, Plus, LogOut, Sparkles } from 'lucide-react';
 import { Sidebar } from '../navigation/Sidebar';
-import { BrandLogo } from '../common/BrandLogo';
+import { VyoraLogo } from '../common/VyoraLogo';
 import { BackgroundOrbs } from '../BackgroundOrbs';
 import { useAuth } from '../../hooks/useAuth';
 import { ROUTES } from '../../constants/routes';
@@ -12,7 +12,7 @@ interface DashboardLayoutProps {
 }
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -49,7 +49,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
             >
               <Menu className="w-4 h-4" />
             </button>
-            <BrandLogo size="sm" showSubtitle={false} />
+            <VyoraLogo size="sm" />
           </div>
 
           <button
@@ -63,15 +63,17 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         </header>
 
         {/* Desktop Subtle Top Workspace Strip */}
-        <div className="hidden lg:flex items-center justify-between px-8 py-3 border-b border-slate-200/60 bg-white/55 backdrop-blur-sm">
+        <div className="hidden lg:flex items-center justify-between px-8 py-3 border-b border-slate-200/60 bg-white/60 backdrop-blur-sm">
           <div className="inline-flex items-center gap-2 text-xs text-slate-500 font-medium">
             <Sparkles className="w-3.5 h-3.5 text-brand-600" />
-            <span>Productivity &amp; Developer AI Workspace</span>
+            <span>VYORA AI Workspace</span>
           </div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200/80 bg-white text-[11px] font-medium text-slate-600 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>UI Ready • Milestone 03</span>
-          </div>
+          {user && (
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-slate-200/80 bg-white text-[11px] font-medium text-slate-600 shadow-2xs max-w-[260px]">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-600 shrink-0" />
+              <span className="truncate">{user.name || user.email}</span>
+            </div>
+          )}
         </div>
 
         {/* Scrollable Workspace Content */}

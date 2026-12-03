@@ -9,7 +9,9 @@ import { Signup } from './pages/Signup';
 import { ForgotPassword } from './pages/ForgotPassword';
 import { Dashboard } from './pages/Dashboard';
 import { Chat } from './pages/Chat';
+import { WorkspaceMode } from './pages/WorkspaceMode';
 import { History } from './pages/History';
+import { SavedResponses } from './pages/SavedResponses';
 import { Profile } from './pages/Profile';
 import { Settings } from './pages/Settings';
 import { NotFound } from './pages/NotFound';
@@ -107,6 +109,46 @@ const AnimatedRoutes: React.FC = () => {
               <ProtectedRoute>
                 <DashboardLayout>
                   <Settings />
+                </DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTES.WRITING_STUDIO}
+            element={
+              <ProtectedRoute>
+                <DashboardLayout>
+                  <WorkspaceMode mode="writing" />
+                </DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTES.CODING_ASSISTANT}
+            element={
+              <ProtectedRoute>
+                <DashboardLayout>
+                  <WorkspaceMode mode="coding" />
+                </DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTES.LEARNING_SPACE}
+            element={
+              <ProtectedRoute>
+                <DashboardLayout>
+                  <WorkspaceMode mode="learning" />
+                </DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTES.SAVED_RESPONSES}
+            element={
+              <ProtectedRoute>
+                <DashboardLayout>
+                  <SavedResponses />
                 </DashboardLayout>
               </ProtectedRoute>
             }

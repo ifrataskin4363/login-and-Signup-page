@@ -8,7 +8,11 @@ export const ROUTES = {
   FORGOT_PASSWORD: '/forgot-password',
   DASHBOARD: '/dashboard',
   CHAT: '/chat',
+  WRITING_STUDIO: '/writing-studio',
+  CODING_ASSISTANT: '/coding-assistant',
+  LEARNING_SPACE: '/learning-space',
   HISTORY: '/history',
+  SAVED_RESPONSES: '/saved-responses',
   PROFILE: '/profile',
   SETTINGS: '/settings',
 } as const;

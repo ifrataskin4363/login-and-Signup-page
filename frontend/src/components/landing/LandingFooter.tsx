@@ -23,58 +23,115 @@ export const LandingFooter: React.FC = () => {
   };
 
   return (
-    <footer className="relative z-10 w-full border-t border-slate-200/80 bg-white/85 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <Link
-          to={ROUTES.HOME}
-          onClick={() => handleScrollTo('hero')}
-          className="focus:outline-none"
-          aria-label="VYORA AI Home"
-        >
-          <VyoraLogo size="sm" />
-        </Link>
-
-        <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-600" aria-label="Footer navigation">
-          <button
-            type="button"
+    <footer className="relative z-10 w-full border-t border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Column 1: VYORA AI Branding */}
+        <div className="space-y-3">
+          <Link
+            to={ROUTES.HOME}
             onClick={() => handleScrollTo('hero')}
-            className="hover:text-[#2563EB] transition-colors"
+            className="inline-block focus:outline-none"
+            aria-label="VYORA AI Home"
           >
-            Home
-          </button>
-          <button
-            type="button"
-            onClick={() => handleScrollTo('features')}
-            className="hover:text-[#2563EB] transition-colors"
-          >
-            Features
-          </button>
-          <button
-            type="button"
-            onClick={() => handleScrollTo('about')}
-            className="hover:text-[#2563EB] transition-colors"
-          >
-            About
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowContactModal(true)}
-            className="hover:text-[#2563EB] transition-colors"
-          >
-            Contact
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowPrivacyModal(true)}
-            className="hover:text-[#2563EB] transition-colors"
-          >
-            Privacy Policy
-          </button>
-        </nav>
+            <VyoraLogo size="sm" />
+          </Link>
+          <p className="text-xs text-slate-500 leading-relaxed max-w-xs">
+            Your intelligent AI workspace for conversations, writing, coding, and learning.
+          </p>
+        </div>
 
-        <p className="text-xs text-slate-500 text-center md:text-right">
-          © {CURRENT_YEAR} VYORA AI. All rights reserved.
-        </p>
+        {/* Column 2: Product Links */}
+        <div className="space-y-2.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-900">Product</p>
+          <ul className="space-y-2 text-xs font-medium text-slate-600">
+            <li>
+              <button
+                type="button"
+                onClick={() => handleScrollTo('about')}
+                className="hover:text-[#2563EB] transition-colors"
+              >
+                About
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => handleScrollTo('features')}
+                className="hover:text-[#2563EB] transition-colors"
+              >
+                Features
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => handleScrollTo('how-it-works')}
+                className="hover:text-[#2563EB] transition-colors"
+              >
+                How It Works
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        {/* Column 3: Quick Links */}
+        <div className="space-y-2.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-900">Quick Links</p>
+          <ul className="space-y-2 text-xs font-medium text-slate-600">
+            <li>
+              <button
+                type="button"
+                onClick={() => handleScrollTo('hero')}
+                className="hover:text-[#2563EB] transition-colors"
+              >
+                Home
+              </button>
+            </li>
+            <li>
+              <Link to={ROUTES.LOGIN} className="hover:text-[#2563EB] transition-colors">
+                Sign In
+              </Link>
+            </li>
+            <li>
+              <Link to={ROUTES.SIGNUP} className="hover:text-[#2563EB] transition-colors">
+                Get Started
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Column 4: Legal & Contact */}
+        <div className="space-y-2.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-900">Support</p>
+          <ul className="space-y-2 text-xs font-medium text-slate-600">
+            <li>
+              <button
+                type="button"
+                onClick={() => setShowPrivacyModal(true)}
+                className="hover:text-[#2563EB] transition-colors"
+              >
+                Privacy Policy
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => setShowContactModal(true)}
+                className="hover:text-[#2563EB] transition-colors"
+              >
+                Contact
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Bottom Copyright Bar */}
+      <div className="border-t border-slate-100 py-4 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <p>© {CURRENT_YEAR} VYORA AI. All rights reserved.</p>
+          <p className="text-[11px] text-slate-400">Premium Minimal AI Workspace</p>
+        </div>
       </div>
 
       {/* Privacy Policy Dialog */}
